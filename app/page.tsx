@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,6 +7,7 @@ import Link from "next/link";
 export default function Home() {
   const posts = [
     {
+      id: 1,
       slug: "my-first-post",
       title: "My First Post",
       content: `
@@ -25,6 +27,7 @@ export default function Home() {
       `,
     },
     {
+      id: 2,
       slug: "my-second-post",
       title: "My Second Post",
       content: `
@@ -84,10 +87,15 @@ export default function Home() {
         {posts.length > 0 ? (
           <div className="space-y-8">
             {posts.map((post) => (
-              <article key={post.slug} className="border-b pb-8">
-                <h3 className="text-xl font-bold mb-2">{post.title}</h3>
-                <p className="text-muted-foreground">{post.content}</p>
-              </article>
+              <Card
+                key={post.id}
+                className="p-6 hover:bg-accent transition-colors"
+              >
+                <Link href={`/blog/${post.slug}`}>
+                  <h3 className="text-xl font-bold mb-2">{post.title}</h3>
+                  <p className="text-muted-foreground">{post.content}</p>
+                </Link>
+              </Card>
             ))}
           </div>
         ) : (
