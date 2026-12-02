@@ -1,5 +1,12 @@
 # Developer's personal note
 
+## Sources
+- YT: https://youtu.be/WvpU44tyyis?si=uov--czymH6ysMOc
+- GH: https://github.com/candraKriswinarto/fullstack-nextjs-portfolio
+
+## Day Log
+- 02/12/2026 : https://youtu.be/WvpU44tyyis?si=yxjrFhbkzAVRurwH&t=749  
+
 ## Prisma7 setup in NextJs
 
 ### install prisma
@@ -12,3 +19,8 @@ npm install @prisma/client@7
 ```
 npx prisma init
 ```
+### Get db url
+
+- Get your db url from postgresql, put it on env file added by prisma cli
+
+
