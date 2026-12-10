@@ -1,52 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import prisma from "@/lib/db";
 import { MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function Home() {
-  const posts = [
-    {
-      id: 1,
-      slug: "my-first-post",
-      title: "My First Post",
-      content: `
-      # My First Post
-      This is the content of my first post. It can include **Markdown** formatting, such as headings, lists, and links.
-      ## Subheading
-      - Item 1
-      - Item 2
-      - Item 3
-      You can also include code snippets:
-      \`\`\`javascript
-      function greet(name) {
-        return \`Hello, \${name}!\`;
-      }
-      \`\`\`
-      And don't forget to add links, like [this one](https://example.com).
-      `,
-    },
-    {
-      id: 2,
-      slug: "my-second-post",
-      title: "My Second Post",
-      content: `
-      # My Second Post
-      This is the content of my second post. It can include **Markdown** formatting, such as headings, lists, and links.
-      ## Subheading
-      - Item 1
-      - Item 2
-      - Item 3
-      You can also include code snippets:
-      \`\`\`javascript
-      function greet(name) {
-        return \`Hello, \${name}!\`;
-      }
-      \`\`\`
-      And don't forget to add links, like [this one](https://example.com).
-      `,
-    },
-  ];
+export default async function Home() {
+  const posts = await prisma.blogPost.findMany({
+    orderBy: { createdAt: "desc" },
+    take: 3,
+  });
   return (
     <main className="min-h-screen ">
       {/* Hero Section */}
