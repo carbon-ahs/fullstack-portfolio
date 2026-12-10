@@ -23,6 +23,13 @@ npx prisma init
 ```
 npm install @prisma/adapter-pg
 ```
+
+### Better auth db operation
+```
+npx auth@latest generate
+```
+
+
 ### Get db url
 
 - Get your db url from postgresql, put it on env file added by prisma cli
