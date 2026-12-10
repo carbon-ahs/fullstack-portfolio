@@ -1,11 +1,21 @@
-// import { db } from "@/lib/db";
+import prisma from "@/lib/db";
 
-// export default async function DbTestPage() {
-//   try {
-//     // Simple query to check connection
-//     const result = await db.query("SELECT 1 as connected");
-//     return <div>Database Connected: {JSON.stringify(result.rows)}</div>;
-//   } catch (error) {
-//     return <div>Connection Failed: {String(error)}</div>;
-//   }
-// }
+// app/db-test/page.tsx
+import { Suspense } from "react";
+
+async function DbCheck() {
+  try {
+    const result = await prisma.$queryRaw`SELECT 1 as connected`;
+    return <div>Database Connected: {JSON.stringify(result)}</div>;
+  } catch (error) {
+    return <div>Connection Failed: {String(error)}</div>;
+  }
+}
+
+export default function DbTestPage() {
+  return (
+    <Suspense fallback={<div>Checking database connection...</div>}>
+      <DbCheck />
+    </Suspense>
+  );
+}

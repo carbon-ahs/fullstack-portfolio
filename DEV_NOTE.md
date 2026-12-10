@@ -29,6 +29,12 @@ npm install @prisma/adapter-pg
 npx auth@latest generate
 ```
 
+```
+npx prisma generate
+npx prisma db push
+
+npx prisma studio
+```
 
 ### Get db url
 
