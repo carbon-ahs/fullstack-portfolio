@@ -9,7 +9,7 @@
 
 ## Prisma7 setup in NextJs
 
-### install prisma
+### install prisma 7
 ```
 npm install -D prisma@7
 npm install @prisma/client@7
@@ -19,8 +19,17 @@ npm install @prisma/client@7
 ```
 npx prisma init
 ```
+### Prisma Adaptor
+```
+npm install @prisma/adapter-pg
+```
 ### Get db url
 
 - Get your db url from postgresql, put it on env file added by prisma cli
+
+### Better Auth
+```
+npm install better-auth
+```
 
 
