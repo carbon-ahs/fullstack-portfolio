@@ -34,6 +34,8 @@ npx prisma generate
 npx prisma db push
 
 npx prisma studio
+npm i -D tsx
+
 ```
 
 ### Get db url
