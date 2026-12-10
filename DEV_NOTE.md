@@ -6,7 +6,7 @@
 
 ## Day Log
 - 02/12/2026 : https://youtu.be/WvpU44tyyis?si=yxjrFhbkzAVRurwH&t=749  
-- 12/10/2026 : https://youtu.be/WvpU44tyyis?si=1rS7dnXEPT_ZTaGe&t=1311
+- 12/10/2026 : https://youtu.be/WvpU44tyyis?si=6t3K6OUDLaxGZAZ8&t=2184
 
 ## Prisma7 setup in NextJs
 

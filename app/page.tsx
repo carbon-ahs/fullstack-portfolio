@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import prisma from "@/lib/db";
-import { MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -64,6 +64,11 @@ export default async function Home() {
         ) : (
           <p className="text-muted-foreground">No posts available.</p>
         )}
+        <Button variant="link" asChild className="mt-4 px-0">
+          <Link href="/blog">
+            View all posts <ArrowRight className="w-4 h-4 ml-1" />
+          </Link>
+        </Button>
       </section>
     </main>
   );
